@@ -7,4 +7,6 @@
 
 ## このリポジトリ固有のこと
 
-<!-- このリポジトリ固有のことを書く。運用ルールは nagiyu-platform に置き、ここには書かない -->
+- 配る設定の中身 (`base.mjs` と `core.mjs`) を変えると、使う側すべての lint の結果が変わる。変えるときは、何が変わるかを PR に書く
+- React・Next.js の plugin を依存に入れない。React も Next.js も使わないパッケージ (libs の common・aws、各サービスの core と batch、infra) が使うため。Next.js 向けは `@nagiyu/eslint-config-next` が持つ
+- `files` と `exports` を変えたら `npm run check:package` で確かめる。pack した tarball から base と core を読み込んで lint できるか、core が UI 系の import を止めるかを見ている
