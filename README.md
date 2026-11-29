@@ -1,8 +1,46 @@
-<!-- nagiyu-package-template から作った、npm パッケージのリポジトリの README の雛形。リポジトリ名と説明を書き換えて使う -->
+# nagiyu-eslint-config
 
-# リポジトリ名
+nagiyu で共通に使う ESLint 設定を、`@nagiyu/eslint-config` として配る。
 
-<!-- このパッケージが何かを書く。npmjs.com のパッケージのページにもこの README が出る -->
+| 設定 | 使いどころ |
+|---|---|
+| `@nagiyu/eslint-config/base` | すべての TypeScript のプロジェクトの土台 |
+| `@nagiyu/eslint-config/core` | UI と Browser に依存してはいけないもの (core、batch など)。base に、`@nagiyu/ui`・`@nagiyu/browser`・`react`・`next` の import を止めるルールを足したもの |
+
+Next.js 向けの設定は、このパッケージには無い。`@nagiyu/eslint-config-next` を base の後ろに並べて使う。
+
+## 使い方
+
+```sh
+npm install --save-dev @nagiyu/eslint-config eslint typescript
+```
+
+```js
+// eslint.config.mjs
+import core from '@nagiyu/eslint-config/core';
+
+export default core;
+```
+
+差分を足すときは spread して、後ろに並べる。
+
+```js
+// eslint.config.mjs
+import base from '@nagiyu/eslint-config/base';
+
+export default [
+  ...base,
+  {
+    rules: {
+      // このプロジェクトだけのルール
+    },
+  },
+];
+```
+
+- 使う側が入れるのは `eslint` (10) と `typescript` (6 以上) だけでよい。`@eslint/js` と `typescript-eslint` は、このパッケージの依存として入る
+- 設定は ES Modules なので、`eslint.config.mjs` から import する
+- `typescript-eslint` が対応する TypeScript の版には上限がある (`typescript-eslint` の peerDependencies を見る)
 
 運用ルール・skill・agent・docs の正本は [nagiyu-platform](https://github.com/nagiyu/nagiyu-platform) にある。
 
