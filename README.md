@@ -4,10 +4,12 @@ nagiyu で共通に使う ESLint 設定を、`@nagiyu/eslint-config` として�
 
 | 設定 | 使いどころ |
 |---|---|
-| `@nagiyu/eslint-config/base` | すべての TypeScript のプロジェクトの土台 |
-| `@nagiyu/eslint-config/core` | UI と Browser に依存してはいけないもの (core、batch など)。base に、`@nagiyu/ui`・`@nagiyu/browser`・`react`・`next` の import を止めるルールを足したもの |
+| `@nagiyu/eslint-config/base` | すべての TypeScript のプロジェクト |
+| `@nagiyu/eslint-config/core` | UI と Browser に依存してはいけないもの (core、batch など) |
 
 Next.js 向けの設定は、このパッケージには無い。`@nagiyu/eslint-config-next` を base の後ろに並べて使う。
+
+それぞれが何を有効にしていて、使う側が何を当てにしてよいかと、その理由は [配るものと、その約束](https://github.com/nagiyu/nagiyu-eslint-config/blob/develop/docs/package.md) にある。
 
 ## 使い方
 
@@ -38,8 +40,8 @@ export default [
 ];
 ```
 
-- 使う側が入れるのは `eslint` (10) と `typescript` (6 以上) だけでよい。`@eslint/js` と `typescript-eslint` は、このパッケージの依存として入る
-- 設定は ES Modules なので、`eslint.config.mjs` から import する
+- 使う側が入れるのは `eslint` (10) と `typescript` (6 以上) だけでよい
+- 設定は `eslint.config.mjs` から import する
 - `typescript-eslint` が対応する TypeScript の版には上限がある (`typescript-eslint` の peerDependencies を見る)
 
 運用ルール・skill・agent・docs の正本は [nagiyu-platform](https://github.com/nagiyu/nagiyu-platform) にある。
