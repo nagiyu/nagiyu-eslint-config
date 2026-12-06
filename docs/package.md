@@ -3,7 +3,7 @@ sources:
   - package.json
   - base.mjs
   - core.mjs
-sources_hash: ff67e4da438abc44fbc0cc6a1f1cbf55d384d190bdcf5de63672345f42948ece
+sources_hash: 7921200388620e45830d7fc41e30ad32e709f7caf66c26d144501aacb5d129f2
 ---
 
 # 配るものと、その約束
@@ -28,7 +28,8 @@ flat config の配列を default export する。ESLint 本体と typescript-esl
 
 ### 依存
 
-- `@eslint/js` と `typescript-eslint` は `dependencies` に持つ。使う側が入れるのは `eslint` (10) と `typescript` (6 以上) だけでよい
+- `@eslint/js` と `typescript-eslint` は `dependencies` に持つ。使う側が入れるのは `eslint` と `typescript` だけでよい
+- `eslint` と `typescript` の `peerDependencies` の範囲は、`@nagiyu/toolchain` の範囲の中に収める。`@nagiyu/toolchain` を入れた使う側は、そのまま範囲に合う
 - React、Next.js、MUI の plugin は持たない
 
 ## 使う側が当てにしてよいこと
@@ -52,4 +53,5 @@ flat config の配列を default export する。ESLint 本体と typescript-esl
 - **Next.js 向けの設定と MUI の制限を入れない**: 使う側には、React も Next.js も使わないもの (libs の common・aws、各サービスの core と batch、infra) が含まれる。Next.js 向けの差分は `@nagiyu/eslint-config-next` が持ち、使う側で `base` の後ろに並べる。MUI の制限は、MUI の部品を持つ `@nagiyu/ui` が持つ
 - **`.next` と `out` を lint しない対象に含める**: `base` は Next.js を使うプロジェクトでも土台になるので、そのビルド出力も除く。Next.js を使わないプロジェクトでは、そのディレクトリが無いので何も起きない
 - **plugin を dependencies に、eslint と typescript を peerDependencies にする**: 設定の中で import するものは、このパッケージが版を合わせて持つほうが、使う側の手間が少ない。`eslint` と `typescript` は使う側のコマンドやエディタも使うので、二重に入らないよう使う側に入れてもらう
+- **peer の範囲を `@nagiyu/toolchain` の中に収める**: 使う側は道具の版を `@nagiyu/toolchain` で決める。その外の版まで範囲に入れても、使う側はその版を入れられないので、確かめる意味が無い
 - **`.` の入り口を作らない**: `@nagiyu/eslint-config-next` と並べたときに、どの設定を読んでいるかを名前で分かるようにするため

@@ -26,12 +26,11 @@
     "typescript-eslint": "^8"
   },
   "peerDependencies": {
-    "eslint": "^10",
-    "typescript": ">=6"
+    "eslint": "^10.15.0",
+    "typescript": "~6.0.3"
   },
   "devDependencies": {
-    "eslint": "^10",
-    "typescript": "^6"
+    "@nagiyu/toolchain": "^0.1.0"
   },
   "engines": {
     "node": ">=26"
