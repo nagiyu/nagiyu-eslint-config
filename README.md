@@ -40,7 +40,7 @@ export default [
 ];
 ```
 
-- 使う側が入れるのは `eslint` (10) と `typescript` (6 以上) だけでよい
+- 使う側が入れるのは `eslint` と `typescript` だけでよい。範囲 (`peerDependencies`) は `@nagiyu/toolchain` の範囲の中にあるので、`@nagiyu/toolchain` を入れていれば合う
 - 設定は `eslint.config.mjs` から import する
 - `typescript-eslint` が対応する TypeScript の版には上限がある (`typescript-eslint` の peerDependencies を見る)
 
