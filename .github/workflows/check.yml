@@ -18,13 +18,20 @@ concurrency:
 jobs:
   check-package:
     runs-on: ubuntu-latest
+    strategy:
+      # 片方の端が落ちても、もう片方の結果を見られるようにする
+      fail-fast: false
+      matrix:
+        # peerDependencies の eslint と typescript の範囲の、下限と範囲内の最新
+        peer: [lower, latest]
+    name: check-package (${{ matrix.peer }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      - run: npm run check:package
+      - run: npm run check:package -- ${{ matrix.peer }}
 
   docs-site:
     runs-on: ubuntu-latest
